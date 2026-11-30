@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>오늘의 말씀 · 서울드림교회</title>
+<meta name="description" content="매일 바뀌는 오늘의 말씀과 서울드림교회 주일 설교">
+<meta property="og:title" content="오늘의 말씀 · 서울드림교회">
+<meta property="og:description" content="매일 바뀌는 오늘의 말씀과 이번 주일 설교를 한 곳에서">
+<meta property="og:image" content="b8/000.jpg">
+<link rel="icon" href="b8/000.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout: one phone-width column like an app. Today's poster opens the page, this Sunday's sermons follow as two large type cards, for both pastors. Buttons take today's poster colour. The header holds only the name and today's date; the homepage link lives in the bottom tabs. The accent is borrowed from today's poster. */
+:root{
+  --bg:#f2efeb; --surface:#fbfaf8; --fg:#1f1b18; --muted:#6b635c; --line:#ddd6cf;
+  --day:#9b4612; --day-ink:#fbf3ef; --btn:#9b4612; --btn-ink:#fbf3ef; --btn-line:#7a3a10; --dtl:#7a3a10; --dtd:#e8b48f; --day-text:var(--dtl);
+  --wash:color-mix(in oklab,var(--day) 14%,var(--bg));
+  --f-en:"Instrument Serif","Times New Roman",serif;
+  --f-ko:"Gowun Batang","AppleMyungjo","Nanum Myeongjo",serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(30,20,10,.10),0 18px 40px -18px rgba(30,20,10,.45);
+  --tab:64px;
+  /* spacing scale */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:40px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151312;--surface:#1f1c1a;--fg:#efe9e4;--muted:#a59c94;--line:#35302c;--wash:color-mix(in oklab,var(--day) 24%,var(--bg));--day-text:var(--dtd);--shadow:0 1px 2px rgba(0,0,0,.4),0 22px 48px -18px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151312;--surface:#1f1c1a;--fg:#efe9e4;--muted:#a59c94;--line:#35302c;--wash:color-mix(in oklab,var(--day) 24%,var(--bg));--day-text:var(--dtd);--shadow:0 1px 2px rgba(0,0,0,.4),0 22px 48px -18px rgba(0,0,0,.8);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6;word-break:keep-all;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+.in{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in oklab,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:56px;gap:var(--s4)}
+.mark{flex:none;display:block;white-space:nowrap;font-family:var(--f-en);font-size:22px;letter-spacing:.005em;text-decoration:none;line-height:56px}
+.mark em{font-style:italic;color:var(--day-text)}
+.top time{white-space:nowrap;font-size:15px;font-weight:500;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* section heads: English decoration, Korean meaning */
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);margin:0 0 var(--s4)}
+.sh h2{margin:0;font-family:var(--f-en);font-weight:400;font-size:clamp(30px,8vw,40px);line-height:1;letter-spacing:-.01em}
+.sh h2 em{font-style:italic}
+.sh span{font-size:15px;font-weight:500;color:var(--muted);white-space:nowrap}
+section{padding-block:var(--s6) var(--s7)}
+
+/* today */
+.peek{display:flex;align-items:center;gap:10px;padding:10px 14px;margin-bottom:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;min-height:50px;font-size:15px}
+.peek b{flex:none;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--day-text);color:var(--bg)}
+.peek span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--f-ko);font-weight:700}
+.peek i{font-style:normal;color:var(--muted)}
+#today{background:var(--wash);padding-block:var(--s5) var(--s6)}
+.poster-btn{all:unset;display:block;width:100%;max-width:300px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);cursor:zoom-in}
+.poster-btn:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+.t-meta{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:var(--s4);font-size:16px;color:var(--muted)}
+.chip{font-size:14px;font-weight:600;padding:2px 12px;border-radius:99px;background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn-line)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:var(--s3) auto 0;max-width:300px}
+.btn{font:inherit;font-size:16px;font-weight:600;min-height:50px;justify-content:center;text-align:center;line-height:1.3;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--btn);color:var(--btn-ink);border-color:var(--btn-line)}
+.note{text-align:center;font-size:15px;color:var(--muted);min-height:1.4em;margin:var(--s2) 0 0}
+
+/* this sunday */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
+.pick button{font:inherit;font-size:15px;font-weight:600;padding:11px 8px;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.3}
+.pick button small{font-family:var(--f-en);font-style:italic;font-weight:400;font-size:14px}
+.pick button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.church{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:22px;background:var(--fg);color:var(--bg);text-decoration:none}
+.church span{display:flex;flex-direction:column;gap:2px}
+.church small{font-family:var(--f-en);font-style:italic;font-size:17px;opacity:.75}
+.church b{font-size:18px;font-weight:600}
+.church i{font-style:normal;font-size:24px}
+.sun .sub{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sun .sub .btn{font-size:15px;padding:8px 10px}
+.sun-grid{display:grid;gap:var(--s4)}
+.sun{position:relative;display:flex;flex-direction:column;gap:var(--s3);padding:20px;border-radius:22px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.sun .who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;color:var(--muted)}
+.sun .who b{color:var(--fg);font-weight:600}
+.sun h3{margin:0;font-family:var(--f-ko);font-weight:700;font-size:clamp(24px,6.6vw,30px);line-height:1.4;letter-spacing:-.015em;text-wrap:balance}
+.sun .bible{font-family:var(--f-ko);font-size:17px;color:var(--muted);margin:-4px 0 0}
+.sun .go{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s1)}
+.sun .go .pri{font-size:17px}
+.series{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--day-text);border:1px solid color-mix(in oklab,var(--day-text) 50%,transparent);padding:1px 9px;border-radius:99px;white-space:nowrap}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:var(--s6);font-size:15px;color:var(--muted)}
+footer .in{display:grid;gap:var(--s3)}
+footer dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s4)}
+footer dt{font-weight:600;color:var(--fg)}
+footer dd{margin:0}
+footer .en{font-family:var(--f-en);font-style:italic;font-size:18px;color:var(--fg)}
+
+/* bottom tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in oklab,var(--surface) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs nav{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);height:var(--tab)}
+.tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-decoration:none;color:var(--muted);font-size:15px;font-weight:600}
+.tabs a b{font-family:var(--f-en);font-style:italic;font-weight:400;font-size:13px;line-height:1.1;order:-1}
+.tabs a[aria-current="true"]{color:var(--fg)}
+.tabs a[aria-current="true"] b{color:var(--day-text)}
+.tabs a[aria-current="true"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--day-text)}
+
+/* poster (same renderer as the 오늘의 말씀 page) */
+.poster{position:relative;width:100%;aspect-ratio:9/16;container-type:inline-size;overflow:hidden;word-break:keep-all}
+.poster img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.poster .zone{position:absolute;left:14cqw;right:14cqw;top:22cqw;bottom:36cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.poster .vt span{white-space:nowrap}
+.poster .vt{margin:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+.poster .rf{line-height:1.3;opacity:.92;white-space:nowrap}
+.poster .hr{display:block;width:5cqw;height:1px;opacity:.4;margin:-1cqw 0}
+.poster .grain{position:absolute;inset:0;background:url(grain.png) repeat;background-size:24cqw;mix-blend-mode:overlay;opacity:.38;pointer-events:none}
+
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(12,10,9,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.viewer .stage{width:min(calc(100vw - 32px),calc(76vh * 9 / 16));aspect-ratio:9/16;max-width:100%;border-radius:20px;overflow:hidden}
+.viewer .stage img.png{width:100%;height:100%;display:block}
+.vtip{margin:0;color:#fff;font-size:18px;font-weight:600;text-align:center;line-height:1.5;max-width:340px}
+.vtip small{display:block;font-size:15px;font-weight:400;color:#d8d0c9}
+.viewer .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;color:#e9e2dc;font-size:13.5px;text-align:center}
+.viewer .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.viewer .close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));font:inherit;font-size:18px;width:44px;height:44px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);cursor:pointer}
+.player{position:fixed;inset:0;z-index:60;background:rgba(12,10,9,.94);display:flex;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.pbox{width:100%;max-width:720px;display:grid;gap:14px}
+.pframe{aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#000}
+.pframe iframe{width:100%;height:100%;border:0;display:block}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-size:16px;flex-wrap:wrap}
+.pbar b{font-family:var(--f-ko);font-size:18px}
+.pbar a{color:#e9e2dc;font-size:15px;text-underline-offset:3px}
+.player .close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));font:inherit;font-size:18px;width:44px;height:44px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);cursor:pointer}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="mark" href="#today">Seoul <em>Dream</em> Church</a>
+  <time id="hd-date"></time>
+</div></header>
+
+<main>
+  <section id="today" aria-labelledby="today-h">
+    <div class="in">
+      <div class="sh"><h2 id="today-h">Today’s <em>Word</em></h2><span>오늘의 말씀</span></div>
+      <button class="poster-btn" type="button" id="t-poster" aria-label="오늘의 말씀 크게 보기"></button>
+      <div class="t-meta"><span class="chip" id="t-theme">위로</span><span id="t-ref">시편 23:1</span></div>
+      <div class="acts">
+        <button class="btn pri" type="button" id="t-save">휴대폰에 저장</button>
+        <button class="btn" type="button" id="t-copy">말씀 복사</button>
+      </div>
+      <p class="note" id="t-note" role="status"></p>
+    </div>
+  </section>
+
+  <section id="sunday" aria-labelledby="sun-h">
+    <div class="in">
+      <div class="sh"><h2 id="sun-h">Sunday <em>Sermon</em></h2><span id="sun-date">주일 설교</span></div>
+      <div class="sun-grid" id="sun-grid"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="in">
+  <span class="en">Seoul Dream Church</span>
+  <dl>
+    <dt>주일 예배</dt><dd>상문고등학교 · 서울 서초구 명달로 45</dd>
+    <dt>주중 예배</dt><dd>서울비전센터 · 서울 성동구 왕십리로 88, 노벨빌딩 B1</dd>
+    <dt>전화</dt><dd>(02) 749-0730</dd>
+  </dl>
+</div></footer>
+
+<div class="tabs"><nav aria-label="바로가기">
+  <a href="#today" data-s="today"><b>Word</b>오늘의 말씀</a>
+  <a href="#sunday" data-s="sunday"><b>Sermon</b>주일 설교</a>
+  <a href="https://www.seouldream.org/" target="_blank" rel="noopener"><b>Church</b>교회 홈페이지</a>
+</nav></div>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="설교 영상">
+  <div class="pbox"><div class="pframe" id="pframe"></div>
+  <div class="pbar"><b id="ptitle"></b><a id="pyt" href="#" target="_blank" rel="noopener">유튜브 앱에서 보기</a></div></div>
+  <button type="button" class="close" id="pclose" aria-label="닫기">✕</button>
+</div>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="말씀 크게 보기">
+  <p class="vtip" id="v-note"></p>
+  <div class="stage" id="stage"></div>
+  <button type="button" class="close" id="close" aria-label="닫기">✕</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(d,o)=>d.toLocaleDateString('ko-KR',o);
+const dayStart=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const START=new Date(2026,0,1);
+const idxOf=d=>{const n=Math.round((dayStart(d)-START)/864e5);return((n%150)+150)%150};
+let IMGS={},VERSES=[],SERMONS=[],today=dayStart(new Date()),cur=null;
+
+/* ---------- poster ---------- */
+function poster(v,m){
+  const s=m.spec, rc=s.rcol||s.color;
+  return `<div class="poster" style="background:${m.bg}"><img src="${m.url}" alt="" decoding="async">
+  <div class="zone" data-sz="${s.sz}"><p class="vt" style="color:${s.color};font-family:${s.font};font-weight:${s.wt};letter-spacing:${s.ls};line-height:${s.lh}">${(v.lines||[v.text]).map(l=>`<span>${esc(l)}</span>`).join('<br>')}</p><i class="hr" style="background:${rc}"></i>
+  <div class="rf" style="color:${rc};font-family:${s.rfont};font-weight:${s.rwt};letter-spacing:${s.rls}">${esc(v.ref)}</div></div>
+  <div class="grain"></div></div>`;
+}
+function fitPoster(root){
+  root.querySelectorAll('.zone').forEach(z=>{
+    const vt=z.querySelector('.vt'),rf=z.querySelector('.rf');
+    const nl=vt.children.length;let s=(nl<=2?7.2:nl<=4?6.5:5.9)*(+z.dataset.sz||1);
+    const set=()=>{vt.style.fontSize=s+'cqw';rf.style.fontSize=Math.max(3.4,s*.5)+'cqw';z.style.gap=(s*1.9)+'cqw'};
+    const over=()=>z.scrollHeight>z.clientHeight+1||[...vt.children].some(c=>c.offsetWidth>z.clientWidth+1);
+    set();let k=0;while(over()&&s>3.3&&k++<120){s-=.1;set()}
+  });
+}
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const toHex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+function readable(base,bg,target,toward){let c=hex(base),t=0;const b=hex(bg),w=toward;while(cr(c,b)<target&&t<1){t+=.04;c=hex(base).map((v,i)=>v+(w[i]-v)*t)}return toHex(c)}
+function drawToday(){
+  today=dayStart(new Date());
+  const v=VERSES[idxOf(today)],m=IMGS[v.img];cur=v;
+  document.documentElement.style.setProperty('--day',m.bg);
+  document.documentElement.style.setProperty('--day-ink',m.spec.color);
+  document.documentElement.style.setProperty('--btn',m.bg);
+  document.documentElement.style.setProperty('--btn-ink',m.spec.color);
+  document.documentElement.style.setProperty('--btn-line',toHex(hex(m.bg).map(v=>v*.82)));
+  document.documentElement.style.setProperty('--dtl',readable(m.bg,'#f2efeb',4.6,[0,0,0]));
+  document.documentElement.style.setProperty('--dtd',readable(m.bg,'#151312',4.6,[255,255,255]));
+  $('hd-date').textContent=`${today.getMonth()+1}월 ${today.getDate()}일 (${'일월화수목금토'[today.getDay()]})`;
+  $('t-theme').textContent=v.theme;$('t-ref').textContent=v.ref;
+  $('t-poster').innerHTML=poster(v,m);fitPoster($('t-poster'));
+}
+async function copyVerse(){
+  const t=`${cur.text}\n${cur.ref}`;
+  try{await navigator.clipboard.writeText(t);$('t-note').textContent='말씀을 복사했어요.'}
+  catch(e){$('t-note').textContent=t}
+}
+
+/* ---------- viewer + wallpaper ---------- */
+let lastFocus=null;
+function openV(){lastFocus=document.activeElement;$('viewer').hidden=false;$('stage').innerHTML=poster(cur,IMGS[cur.img]);fitPoster($('stage'));$('close').focus();makePNG()}
+function closeV(){$('viewer').hidden=true;$('stage').innerHTML='';lastFocus&&lastFocus.focus()}
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function makePNG(){
+  const v=cur,m=IMGS[v.img],s=m.spec;
+  $('v-note').textContent='이미지를 만드는 중이에요…';
+  try{
+    await Promise.all([document.fonts.load(`${s.wt} 60px "Gowun Batang"`),document.fonts.load(`400 30px "Gowun Batang"`)]);
+    const [bg,gr]=await Promise.all([loadImg(m.url),loadImg('grain.png')]);
+    const W=1080,H=1920,u=W/100,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    x.drawImage(bg,0,0,W,H);
+    const lines=v.lines||[v.text],nl=lines.length,lh=+s.lh,zw=72*u,zt=22*u,zh=H-zt-36*u;
+    let f=(nl<=2?7.2:nl<=4?6.5:5.9)*u;
+    const vf=f=>`${s.wt} ${f}px "Gowun Batang",serif`,rfz=f=>Math.max(3.4*u,f*.5);
+    const height=f=>nl*f*lh+f*1.9+rfz(f)*1.3;
+    const widest=f=>{x.font=vf(f);if('letterSpacing' in x)x.letterSpacing=(f*.01)+'px';return Math.max(...lines.map(l=>x.measureText(l).width))};
+    while((widest(f)>zw||height(f)>zh)&&f>3.3*u)f-=.1*u;
+    const rc=s.rcol||s.color;let y=zt+(zh-height(f))/2;
+    x.textAlign='center';x.textBaseline='middle';x.font=vf(f);x.fillStyle=s.color;
+    lines.forEach((l,k)=>x.fillText(l,W/2,y+f*lh*(k+.5)));
+    y+=nl*f*lh;x.globalAlpha=.4;x.fillStyle=rc;x.fillRect(W/2-2.5*u,y+f*.95-1.5,5*u,3);x.globalAlpha=1;y+=f*1.9;
+    const r=rfz(f);x.font=`400 ${r}px "Gowun Batang",serif`;if('letterSpacing' in x)x.letterSpacing=(r*.08)+'px';
+    x.globalAlpha=.92;x.fillStyle=rc;x.fillText(v.ref,W/2,y+r*.65);x.globalAlpha=1;
+    const g=document.createElement('canvas');g.width=g.height=Math.round(24*u);g.getContext('2d').drawImage(gr,0,0,g.width,g.height);
+    x.globalCompositeOperation='overlay';x.globalAlpha=.38;x.fillStyle=x.createPattern(g,'repeat');x.fillRect(0,0,W,H);
+    $('stage').innerHTML=`<img class="png" src="${c.toDataURL('image/jpeg',.94)}" alt="${esc(v.ref+' '+v.text)}">`;
+    $('v-note').innerHTML='이미지를 손가락으로 길게 누른 뒤<br>‘사진에 저장’을 누르세요<small>저장한 사진은 사진 앱에서 배경화면으로 쓸 수 있어요</small>';
+  }catch(e){$('v-note').textContent='이미지를 만들지 못했어요. 화면을 캡처해서 저장해 주세요.'}
+}
+
+/* ---------- sermons ---------- */
+const clean=s=>s.replace(/\s+/g,' ').trim();
+function seriesOf(t){
+  if(/과의 싸움$/.test(t))return '싸움 시리즈';
+  if(/나를 돕는 자가 되소서/.test(t))return '나를 돕는 자가 되소서';
+  return '';
+}
+const ytURL=s=>`https://www.youtube.com/watch?v=${s.yt}`;
+const pageURL=s=>`https://www.seouldream.org/Board/Detail/18/${s.id}`;
+const pDate=s=>{const [y,m,d]=s.date.split('-').map(Number);return new Date(y,m-1,d)};
+
+function drawSunday(){
+  const pastors=[...new Set(SERMONS.map(s=>s.speaker))].sort();
+  const list=pastors.map(p=>SERMONS.find(x=>x.speaker===p));
+  const d=pDate(list.reduce((a,b)=>a.date>b.date?a:b));
+  $('sun-date').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 주일예배`;
+  $('sun-grid').innerHTML=list.map(s=>{const se=seriesOf(s.title), board=`https://www.seouldream.org/Board/Index/18?page=1&searchKind=extendedKey_sSpeaker&searchKeyword=${encodeURIComponent(s.speaker.replace(' 목사',''))}`;
+  return `<article class="sun">
+    <div class="who"><b>${esc(s.speaker)}</b>${se?`<span class="series">${esc(se)}</span>`:''}</div>
+    <h3>${esc(s.title)}</h3>
+    <p class="bible">${esc(s.bible)}${s.date!==list[0].date||s.date!==list[list.length-1].date?` · ${fmt(pDate(s),{month:'long',day:'numeric'})}`:''}</p>
+    <div class="go"><a class="btn pri" href="${ytURL(s)}" target="_blank" rel="noopener" data-yt="${s.yt}" data-title="${esc(s.title)}">▶ 설교 보기</a><a class="btn" href="${board}" target="_blank" rel="noopener">지난 설교</a></div>
+  </article>`}).join('');
+}
+
+/* ---------- tabs follow scroll ---------- */
+function trackTabs(){
+  const tabs=[...document.querySelectorAll('.tabs a')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)tabs.forEach(t=>t.setAttribute('aria-current',String(t.dataset.s===e.target.id)))})},{rootMargin:'-45% 0px -50% 0px'});
+  ['today','sunday'].forEach(id=>io.observe($(id)));
+  tabs[0].setAttribute('aria-current','true');
+}
+
+/* ---------- boot ---------- */
+(async()=>{
+  const [vd,sd]=await Promise.all([fetch('verses.json').then(r=>r.json()),fetch('sermons.json').then(r=>r.json())]);
+  IMGS=vd.IMGS;VERSES=vd.VERSES;
+  SERMONS=sd.map(s=>({...s,title:clean(s.title),bible:clean(s.bible),speaker:clean(s.speaker)})).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  drawToday();drawSunday();trackTabs();
+  document.fonts&&document.fonts.ready.then(()=>fitPoster(document));
+})();
+$('t-poster').onclick=openV;$('t-save').onclick=openV;$('t-copy').onclick=copyVerse;
+$('close').onclick=closeV;
+$('viewer').addEventListener('click',e=>{if(e.target===$('viewer'))closeV()});
+document.addEventListener('keydown',e=>{if(!$('viewer').hidden&&e.key==='Escape')closeV()});
+/* inline sermon player */
+function openP(id,title){$('pframe').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;$('ptitle').textContent=title;$('pyt').href='https://www.youtube.com/watch?v='+id;$('player').hidden=false;$('pclose').focus()}
+function closeP(){$('player').hidden=true;$('pframe').innerHTML=''}
+$('sun-grid').addEventListener('click',e=>{const a=e.target.closest('a[data-yt]');if(!a)return;e.preventDefault();openP(a.dataset.yt,a.dataset.title)});
+$('pclose').onclick=closeP;$('player').addEventListener('click',e=>{if(e.target===$('player'))closeP()});
+document.addEventListener('keydown',e=>{if(!$('player').hidden&&e.key==='Escape')closeP()});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>fitPoster(document),200)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&VERSES.length&&dayStart(new Date())-today){drawToday();drawSunday()}});
+</script>
+
+</body></html>
