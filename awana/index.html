@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>달란트 파티 암송판</title>
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: the 2026 AWANA 달란트 파티 poster, carried into a working tool for staff phones
+   IDEA the party poster itself: yellow grid paper, sticker lettering, toy box and shopping cart of prizes
+   PICTURE poster header (title sticker, bear box, prize cart, green grass stage holding the tabs); podium beside the cart
+   COLOUR poster yellow #f5c120 ground, black outlines, red #d34f43 / green #2e9e5e / blue #2b5fb0 / orange #e2622a
+   TYPE Jua display + system sans text
+   LAYOUT header poster band; check: dept stickers, name grid + sticky action card; rank: totals, podium+cart, list */
+:root{color-scheme:light;--y:#f5c120;--yl:#fff6d6;--grid:#d9a514;--ink:#1a1a1a;--paper:#ffffff;--mute:#6d5a2a;--line:#1a1a1a;--gold:#e9a937;--red:#d34f43;--green:#2e9e5e;--blue:#2b5fb0;--orange:#e2622a;--kv:var(--blue);--sp:var(--red);--tt:var(--green)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--yl);background-image:linear-gradient(#e9c95a40 1.5px,transparent 1.5px),linear-gradient(90deg,#e9c95a40 1.5px,transparent 1.5px);background-size:48px 48px;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.poster{position:relative;background-color:var(--y);background-image:linear-gradient(#a1761055 2px,transparent 2px),linear-gradient(90deg,#a1761055 2px,transparent 2px);background-size:clamp(64px,8.5vw,110px) clamp(64px,8.5vw,110px);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);overflow:hidden;border-bottom:3px solid var(--ink)}
+.stage{position:relative;max-width:1240px;margin:0 auto;height:clamp(230px,34vw,400px)}
+.ttl{position:absolute;left:50%;top:6px;transform:translateX(-50%);height:calc(100% - 46px);width:auto;z-index:2;filter:drop-shadow(0 4px 0 #0002)}
+.bear{position:absolute;left:max(1vw,4px);bottom:30px;width:clamp(110px,21vw,270px);z-index:3}
+.cart{position:absolute;right:max(1vw,4px);bottom:24px;width:clamp(110px,21vw,270px);z-index:3}
+.tag{position:absolute;right:max(3vw,12px);top:4px;background:var(--orange);color:#fff;font:800 clamp(10px,1.3vw,14px)/1 system-ui,sans-serif;letter-spacing:.04em;padding:8px 12px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);z-index:4;white-space:nowrap}
+.spark{position:absolute;z-index:1;fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.dots{position:absolute;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.dots i{width:clamp(14px,2vw,24px);aspect-ratio:1;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.grass{position:relative;z-index:5;background:var(--green);border-top:3px solid var(--ink);border-radius:50% 50% 0 0/26px 26px 0 0;margin:-26px 0 0;padding:14px max(4vw,16px) 0}
+.gin{max-width:1140px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{display:flex;gap:8px}
+nav button{font:400 clamp(18px,2.4vw,22px) Jua,sans-serif;border:3px solid var(--ink);border-bottom:0;background:#ffffffb0;color:var(--ink);padding:9px 20px 10px;border-radius:16px 16px 0 0;cursor:pointer}
+nav button[aria-selected=true]{background:var(--yl)}
+.live{font-size:14px;display:flex;align-items:center;gap:6px;font-weight:700;color:#fff;padding-bottom:10px}
+.dot{width:11px;height:11px;border-radius:50%;background:#ccc;border:2px solid var(--ink)}
+.dot.on{background:#7dff9f}.dot.err{background:var(--red)}
+main{padding-block:22px 70px}
+.banner{background:var(--red);color:#fff;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;margin-bottom:16px;font-weight:700}
+.label{font:400 20px Jua,sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.label em{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--y);font-size:16px}
+.depts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.dept{font:400 clamp(20px,3vw,26px)/1.1 Jua,sans-serif;padding:12px 8px;border-radius:16px;border:3px solid var(--ink);background:var(--paper);color:var(--c);cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.dept[aria-pressed=true]{background:var(--c);color:#fff;transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.dept small{display:block;font:700 13px system-ui,sans-serif;opacity:.9;margin-top:4px}
+.grid2{display:grid;gap:22px}
+@media(min-width:820px){.grid2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:12px}}
+.search{margin-bottom:12px}
+input{font:16px system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);width:100%}
+input:focus{outline:4px solid var(--orange);outline-offset:1px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.nm{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:11px 12px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 16px system-ui,sans-serif;cursor:pointer;text-align:left;min-height:48px}
+.nm:hover{background:#fffbe9}
+.nm[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.nm b{font:400 15px Jua,sans-serif;color:var(--orange);white-space:nowrap}
+.nm[aria-pressed=true] b{color:var(--y)}
+.addnew{border-style:dashed;color:var(--mute);justify-content:center}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:20px;box-shadow:6px 6px 0 var(--ink)}
+.sel{text-align:center;position:relative;overflow:hidden}
+.sel::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:var(--c,var(--y));border-bottom:3px solid var(--ink)}
+.sel .who{font:400 clamp(32px,6vw,44px)/1.1 Jua,sans-serif;margin:4px 0 2px}
+.sel .dn{color:var(--c);font:400 18px Jua,sans-serif;margin-top:8px}
+.stack{height:90px;display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:12px 0 4px;flex-wrap:wrap-reverse;align-content:flex-start;overflow:hidden}
+.stack i{width:24px;height:11px;border-radius:50%;background:linear-gradient(#ffe27a,var(--gold));border:2px solid var(--ink)}
+.big{font:400 60px/1 Jua,sans-serif;color:var(--orange)}
+.go{margin-top:16px;width:100%;font:400 28px Jua,sans-serif;padding:16px;border:3px solid var(--ink);border-radius:16px;background:var(--orange);color:#fff;cursor:pointer;box-shadow:0 6px 0 var(--ink)}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.hello{padding:6px 0}.hello img{width:150px;display:block;margin:6px auto 4px}
+.empty{color:var(--mute);padding:6px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 14px 12px 18px;border-radius:14px;display:flex;gap:14px;align-items:center;font-weight:700;max-width:calc(100% - 32px);z-index:9;border:3px solid var(--y)}
+.toast[hidden]{display:none}
+.toast button,.undo{font:700 14px system-ui,sans-serif;background:transparent;border:2px solid currentColor;color:inherit;border-radius:10px;padding:6px 10px;cursor:pointer}
+.log{list-style:none;margin:18px 0 0;padding:12px 14px;font-size:14px;background:#ffffffc0;border:2px solid var(--ink);border-radius:14px}
+.log:empty{display:none}
+.log li{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed #1a1a1a55}
+.log li:first-child{border:0;font:400 17px Jua,sans-serif}
+.log li span{flex:1}
+.log time{color:var(--mute);white-space:nowrap}
+.undo{border-width:1px;padding:3px 8px;font-size:13px;color:var(--mute)}
+.staff{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:14px;font-weight:700}
+.staff label{white-space:nowrap}
+.staff input{padding:8px 10px;border-width:2px}
+/* rank */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.filters button{font:400 17px Jua,sans-serif;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.filters .sp{flex:1}
+.stagebox{display:grid;gap:14px;align-items:end;margin-bottom:24px}
+@media(min-width:720px){.stagebox{grid-template-columns:minmax(0,1fr) 220px}}
+.stagebox>img{width:220px;justify-self:center}
+@media(max-width:719px){.stagebox>img{display:none}}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;max-width:620px;width:100%;margin-inline:auto}
+.pd{text-align:center}
+.pd .n{font:400 clamp(20px,4vw,28px)/1.15 Jua,sans-serif}
+.pd .d{font-size:13px;font-weight:800}
+.pd .blk{margin-top:8px;border:3px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;color:var(--ink);font:400 clamp(28px,5vw,42px) Jua,sans-serif;display:grid;place-items:center;align-content:center;padding:8px 0}
+.pd.p1 .blk{height:160px;background:var(--y)}.pd.p2 .blk{height:118px;background:#dfe3ec}.pd.p3 .blk{height:90px;background:#f0b98a}
+.pd .blk small{display:block;font:800 15px system-ui,sans-serif}
+.floor{height:14px;background:var(--green);border:3px solid var(--ink);border-radius:8px;max-width:640px;margin:-3px auto 0}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:44px minmax(0,8em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;background:var(--paper);border-radius:12px;border:2px solid var(--ink)}
+.row .r{font:400 22px Jua,sans-serif;text-align:center}
+.row .nn{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nn small{display:block;font-size:12px;color:var(--c);font-weight:800}
+.bar{height:16px;border-radius:8px;background:#f2ead0;border:2px solid var(--ink);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);transition:width .4s}
+.row .v{font:400 20px Jua,sans-serif;color:var(--orange);white-space:nowrap;text-align:right;min-width:3.2em}
+.row.zero{opacity:.5}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.tot{background:var(--paper);border-radius:16px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 14px;position:relative;overflow:hidden}
+.tot::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:var(--c);border-bottom:2px solid var(--ink)}
+.tot b{font:400 22px Jua,sans-serif;color:var(--c);display:block;margin-top:8px}
+.tot .num{font:400 clamp(28px,5vw,40px)/1.1 Jua,sans-serif}
+.tot small{color:var(--mute);font-size:13px;font-weight:700;display:block}
+.nodata{text-align:center;padding:10px;grid-column:1/-1}.nodata img{width:170px}
+body.tv .poster .stage{height:clamp(160px,18vw,220px)}body.tv .bear,body.tv .cart{width:clamp(90px,12vw,160px)}
+body.tv .row{padding:12px 16px}body.tv .row .nn,body.tv .row .v{font-size:26px}
+@media(max-width:600px){.row{grid-template-columns:34px minmax(0,6.5em) minmax(0,1fr) auto;gap:8px;padding:8px}.tot{padding:10px}.tot small{font-size:12px}.tag{display:none}.dots{display:none}.ttl{height:calc(100% - 30px)}.bear{bottom:22px}.cart{bottom:18px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+</head><body>
+<header class="poster">
+  <div class="stage">
+    <span class="tag">SEOUL DREAM CHURCH x AWANA</span>
+    <span class="dots" style="left:2%;top:18%"><i style="--c:var(--blue)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--blue)"></i></span>
+    <span class="dots" style="right:1.5%;top:34%"><i style="--c:var(--orange)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--orange)"></i></span>
+    <span class="dots" style="left:20%;top:-6px;grid-template-columns:repeat(2,1fr)"><i style="--c:var(--green)"></i><i style="--c:var(--green)"></i></span>
+    <svg class="spark" style="left:12%;top:22%;width:clamp(22px,3.4vw,44px)" viewBox="0 0 40 60"><path d="M20 2C22 22 26 28 38 30 26 32 22 38 20 58 18 38 14 32 2 30 14 28 18 22 20 2Z"/></svg>
+    <svg class="spark" style="left:27%;top:12%;width:clamp(18px,2.6vw,34px)" viewBox="0 0 40 60"><path d="M20 2C22 22 26 28 38 30 26 32 22 38 20 58 18 38 14 32 2 30 14 28 18 22 20 2Z"/></svg>
+    <svg class="spark" style="right:23%;top:16%;width:clamp(24px,3.6vw,46px)" viewBox="0 0 40 60"><path d="M20 2C22 22 26 28 38 30 26 32 22 38 20 58 18 38 14 32 2 30 14 28 18 22 20 2Z"/></svg>
+    <svg class="spark" style="right:12%;top:40%;width:clamp(18px,2.6vw,32px)" viewBox="0 0 40 60"><path d="M20 2C22 22 26 28 38 30 26 32 22 38 20 58 18 38 14 32 2 30 14 28 18 22 20 2Z"/></svg>
+    <img class="ttl" src="title.webp" alt="2026 AWANA 달란트 파티">
+    <img class="bear" src="bear.webp" alt="">
+    <img class="cart" src="cart.webp" alt="">
+  </div>
+  <div class="grass"><div class="gin">
+    <nav role="tablist">
+      <button role="tab" id="tab-check" aria-selected="true">암송 체크</button>
+      <button role="tab" id="tab-rank" aria-selected="false">최종순위</button>
+    </nav>
+    <div class="live"><span class="dot" id="dot"></span><span id="liveTxt">연결 중…</span></div>
+  </div></div>
+</header>
+
+<main class="wrap">
+  <div class="banner" id="banner" hidden></div>
+
+  <section id="v-check">
+    <p class="label"><em>1</em>부서 선택</p>
+    <div class="depts" id="depts"></div>
+    <div class="grid2">
+      <div>
+        <p class="label"><em>2</em>이름 찾기 / 선택</p>
+        <div class="search"><input id="q" type="search" placeholder="이름을 입력하세요 (예: 강세린)" autocomplete="off"></div>
+        <div class="names" id="names"></div>
+      </div>
+      <div class="side">
+        <p class="label"><em>3</em>암송 확인</p>
+        <div class="card sel" id="sel"></div>
+        <div class="staff"><label for="staff">담당 스텝</label><input id="staff" placeholder="내 이름 (선택)" maxlength="12"></div>
+        <ul class="log" id="log"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-rank" hidden>
+    <div class="totals" id="totals"></div>
+    <div class="filters" id="filters"></div>
+    <div class="stagebox"><div><div class="podium" id="podium"></div><div class="floor" id="floor"></div></div><img id="stcart" src="cart.webp" alt=""></div>
+    <div class="rows" id="rows"></div>
+  </section>
+</main>
+<div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="toastUndo">취소</button></div>
+
+<script>
+{
+const DEPTS=[
+ {k:'kv',name:'커비스',c:'var(--kv)',list:[]},
+ {k:'sp',name:'스팍스',c:'var(--sp)',list:[]},
+ {k:'tt',name:'티앤티',c:'var(--tt)',list:[]}
+];
+const D=Object.fromEntries(DEPTS.map(d=>[d.k,d]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const S={dept:ls.get('dept')||'kv',sel:null,q:'',checks:{kv:[],sp:[],tt:[]},rankF:'all',db:null,loaded:false};
+$('staff').value=ls.get('staff')||'';
+$('staff').addEventListener('change',e=>ls.set('staff',e.target.value.trim()));
+
+function roster(k){return D[k].list}
+function counts(){const m={};for(const k in S.checks)for(const c of S.checks[k]){const key=k+'|'+c.name;m[key]=(m[key]||0)+(c.n||1)}return m}
+
+function banner(t){$('banner').hidden=!t;$('banner').textContent=t||''}
+function live(state,t){$('dot').className='dot '+(state||'');$('liveTxt').textContent=t}
+
+/* ---------- check view ---------- */
+function renderDepts(){
+  const cnt=counts();
+  $('depts').innerHTML=DEPTS.map(d=>{const tot=roster(d.k).reduce((a,n)=>a+(cnt[d.k+'|'+n]||0),0);
+    return `<button class="dept" style="--c:${d.c}" aria-pressed="${S.dept===d.k}" data-k="${d.k}">${d.name}<small>${roster(d.k).length}명 · ${tot}회</small></button>`}).join('');
+}
+function renderNames(){
+  const cnt=counts(),d=D[S.dept],q=S.q.trim();
+  let list=roster(S.dept);
+  if(q)list=list.filter(n=>n.includes(q));
+  let html=list.map(n=>`<button class="nm" style="--c:${d.c}" aria-pressed="${S.sel===n}" data-n="${esc(n)}"><span>${esc(n)}</span><b>${cnt[S.dept+'|'+n]||0}회</b></button>`).join('');
+  if(q&&!roster(S.dept).includes(q))html+=`<button class="nm addnew" data-add="${esc(q)}">+ '${esc(q)}' ${d.name}에 새로 추가</button>`;
+  if(!list.length&&!q)html='<p class="empty">명단이 없어요.</p>';
+  $('names').innerHTML=html;
+}
+function renderSel(){
+  const d=D[S.dept],el=$('sel');el.style.setProperty('--c',d.c);
+  if(!S.sel){el.innerHTML=`<div class="hello"><img src="bear.webp" alt=""><p class="empty">${d.name} 친구 이름을 눌러 주세요.</p></div>`;return}
+  const n=counts()[S.dept+'|'+S.sel]||0;
+  el.innerHTML=`<div class="dn">${d.name}</div><div class="who">${esc(S.sel)}</div>
+   <div class="stack">${'<i></i>'.repeat(Math.min(n,40))}</div>
+   <div class="big">${n}<span style="font-size:24px">회</span></div>
+   <button class="go" id="go" ${S.db?'':'disabled'}>암송 확인 +1</button>`;
+  $('go').onclick=addCheck;
+}
+function renderLog(){
+  const all=[];for(const k in S.checks)for(const c of S.checks[k])all.push({...c,k});
+  all.sort((a,b)=>(b.at||0)-(a.at||0));
+  const fmt=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+  $('log').innerHTML=all.length?'<li><span>최근 기록</span></li>'+all.slice(0,8).map(c=>`<li><time>${fmt(c.at)}</time><span>${esc(D[c.k]?.name||'')} <b>${esc(c.name)}</b>${c.staff?' · '+esc(c.staff):''}</span><button class="undo" data-del="${c.k}/${esc(c.id)}">삭제</button></li>`).join(''):'';
+}
+
+let lastId=null,toastT=null;
+async function addCheck(){
+  if(!S.db||!S.sel)return;
+  const name=S.sel,k=S.dept,id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const rec={id,name,n:1,at:Date.now(),staff:$('staff').value.trim().slice(0,12),pending:true};
+  S.checks[k].push(rec);S.pend.add(id);rerender();
+  lastId=id;toast(`${D[k].name} ${name} 암송 확인 ✓`);
+  try{await api({action:'add',id,dept:D[k].name,name,staff:rec.staff})}catch(e){S.checks[k]=S.checks[k].filter(c=>c.id!==id);writeErr(e);rerender()}
+  finally{S.pend.delete(id)}
+}
+function writeErr(e){banner('저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.')}
+function toast(t){$('toastTxt').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;lastId=null},5000)}
+$('toastUndo').onclick=()=>{if(!lastId)return;const id=lastId;lastId=null;$('toast').hidden=true;delCheck(id)};
+async function delCheck(id){while(S.pend.has(id))await new Promise(r=>setTimeout(r,200));for(const k in S.checks)S.checks[k]=S.checks[k].filter(c=>c.id!==id);rerender();try{await api({action:'del',id})}catch(e){writeErr(e);refresh()}}
+
+$('depts').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.dept=b.dataset.k;S.sel=null;ls.set('dept',S.dept);renderCheck()});
+$('names').addEventListener('click',async e=>{
+  const a=e.target.closest('[data-add]');
+  if(a){const name=a.dataset.add.trim().slice(0,12);if(!name||!S.db)return;
+    const k=S.dept;if(!D[k].list.includes(name))D[k].list=[...D[k].list,name].sort((x,y)=>x.localeCompare(y,'ko'));S.sel=name;S.q='';$('q').value='';renderCheck();try{await api({action:'addName',dept:D[k].name,name})}catch(err){writeErr(err)}return}
+  const b=e.target.closest('[data-n]');if(!b)return;S.sel=b.dataset.n;renderNames();renderSel();
+  if(innerWidth<820)$('sel').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('q').addEventListener('input',e=>{S.q=e.target.value;const hit=roster(S.dept).filter(n=>n.includes(S.q.trim()));if(hit.length===1)S.sel=hit[0];renderNames();renderSel()});
+$('log').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!S.db)return;
+  if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='정말 삭제?';setTimeout(()=>{b.dataset.armed='';b.textContent='삭제'},3000);return}
+  const id=b.dataset.del.split('/')[1];delCheck(id)});
+
+function renderCheck(){renderDepts();renderNames();renderSel();renderLog()}
+
+/* ---------- rank view ---------- */
+function rankRows(){
+  const cnt=counts(),rows=[];
+  for(const d of DEPTS){if(S.rankF!=='all'&&S.rankF!==d.k)continue;for(const n of roster(d.k))rows.push({name:n,d,v:cnt[d.k+'|'+n]||0})}
+  rows.sort((a,b)=>b.v-a.v||a.name.localeCompare(b.name,'ko'));
+  let r=0;rows.forEach((x,i)=>{if(i===0||x.v!==rows[i-1].v)r=i+1;x.r=r});
+  return rows;
+}
+function renderRank(){
+  const cnt=counts();
+  $('totals').innerHTML=DEPTS.map(d=>{const ns=roster(d.k),t=ns.reduce((a,n)=>a+(cnt[d.k+'|'+n]||0),0),done=ns.filter(n=>cnt[d.k+'|'+n]).length;
+    return `<div class="tot" style="--c:${d.c}"><b>${d.name}</b><div class="num">${t}회</div><small>참여 ${done}/${ns.length}명 · 1인 평균 ${(t/ns.length).toFixed(1)}</small></div>`}).join('');
+  $('filters').innerHTML=[['all','전체'],...DEPTS.map(d=>[d.k,d.name])].map(([k,l])=>`<button aria-pressed="${S.rankF===k}" data-f="${k}">${l}</button>`).join('')+'<span class="sp"></span><button data-tv="1">큰 화면</button>';
+  const rows=rankRows(),max=Math.max(1,...rows.map(x=>x.v));
+  const top=rows.filter(x=>x.v>0).slice(0,3);
+  const order=[top[1],top[0],top[2]],cls=['p2','p1','p3'];
+  $('podium').innerHTML=top.length?order.map((x,i)=>x?`<div class="pd ${cls[i]}"><div class="n">${esc(x.name)}</div><div class="d" style="color:${x.d.c}">${x.d.name}</div><div class="blk">${x.r}등<small>${x.v}회</small></div></div>`:'<div></div>').join(''):'<div class="nodata"><img src="bear.webp" alt=""><p class="empty">아직 암송 기록이 없어요. 첫 번째 주인공은 누구일까요?</p></div>';
+  $('floor').hidden=!top.length;$('stcart').hidden=!top.length;
+  $('rows').innerHTML=rows.length?rows.map(x=>`<div class="row ${x.v?'':'zero'}" style="--c:${x.d.c}"><div class="r">${x.v?x.r:'–'}</div><div class="nn">${esc(x.name)}<small>${x.d.name}</small></div><div class="bar"><i style="width:${x.v/max*100}%"></i></div><div class="v">${x.v}회</div></div>`).join(''):'<p class="empty">아직 기록이 없어요.</p>';
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tv){document.body.classList.toggle('tv');try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(err){}return}
+  S.rankF=b.dataset.f;renderRank()});
+
+/* ---------- tabs ---------- */
+function show(v){const r=v==='rank';$('v-check').hidden=r;$('v-rank').hidden=!r;$('tab-check').setAttribute('aria-selected',!r);$('tab-rank').setAttribute('aria-selected',r);r?renderRank():renderCheck()}
+$('tab-check').onclick=()=>{history.replaceState(null,'','#check');show('check')};
+$('tab-rank').onclick=()=>{history.replaceState(null,'','#rank');show('rank')};
+addEventListener('hashchange',()=>show(location.hash==='#rank'?'rank':'check'));
+function rerender(){$('v-rank').hidden?renderCheck():renderRank()}
+show(location.hash==='#rank'?'rank':'check');
+
+/* ---------- live data: Google Apps Script ---------- */
+S.pend=new Set();
+const API=(window.APP_CONFIG&&window.APP_CONFIG.API_URL||'').trim();
+const byName=Object.fromEntries(DEPTS.map(d=>[d.name,d]));
+function apply(st){
+  if(!st||!st.ok)return;
+  for(const d of DEPTS){const set=new Set();for(const r of st.roster||[])if(r.dept===d.name&&r.name)set.add(String(r.name));d.list=[...set].sort((a,b)=>a.localeCompare(b,'ko'))}
+  const nc={kv:[],sp:[],tt:[]};
+  for(const c of st.checks||[]){const d=byName[c.dept];if(d&&c.name)nc[d.k].push({id:String(c.id),name:String(c.name),n:Number(c.n)||1,at:Number(c.at)||0,staff:String(c.staff||'')})}
+  for(const k in S.checks)for(const c of S.checks[k])if(S.pend.has(c.id)&&!nc[k].some(x=>x.id===c.id))nc[k].push(c);
+  S.checks=nc;
+  if(S.sel&&!D[S.dept].list.includes(S.sel))S.sel=null;
+}
+async function api(body){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'fail');
+  if(!S.pend.size||body.action!=='add')apply(j);
+  rerender();return j;
+}
+let fails=0,busy=false;
+async function refresh(){
+  if(busy||S.pend.size)return;busy=true;
+  try{const r=await fetch(API+(API.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();
+    apply(j);fails=0;if(!S.loaded){S.loaded=true;S.db=true}
+    banner('');live('on','실시간 반영 중');rerender()}
+  catch(e){if(++fails>=2){live('err','연결 끊김');banner('기록 서버에 연결되지 않아요. 인터넷 연결을 확인해 주세요. 자동으로 다시 시도해요.')}}
+  finally{busy=false}
+}
+if(!API){live('err','설정 필요');banner('config.js에 Apps Script 웹 앱 주소(API_URL)를 넣어 주세요. README의 설치 방법을 참고하세요.')}
+else{refresh();setInterval(()=>{if(!document.hidden)refresh()},4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
+}
+</script>
+</body></html>
