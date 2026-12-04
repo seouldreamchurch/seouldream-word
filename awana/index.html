@@ -201,7 +201,7 @@ main{padding-block:0 130px}
       <div class="side">
         <p class="label"><em>3</em>암송 확인</p>
         <div class="card sel" id="sel"></div>
-        <div class="me"><span id="meTxt"></span><button id="logout" type="button">나가기</button></div>
+        
         <ul class="log" id="log"></ul>
       </div>
     </div>
@@ -380,7 +380,6 @@ function start(){if(poll)return;$('gate').hidden=true;refresh();poll=setInterval
 function logout(msg){S.who='';ls.set('who','');clearInterval(poll);poll=null;S.loaded=false;S.db=null;
   for(const d of DEPTS)d.list=[];S.checks={kv:[],sp:[],tt:[]};S.sel=null;rerender();
   $('gate').hidden=false;$('gateErr').textContent=msg||'';$('who').value='';setTimeout(()=>$('who').focus(),50)}
-$('logout').onclick=()=>logout('');
 $('gateForm').addEventListener('submit',async e=>{e.preventDefault();
   const who=$('who').value.replace(/\s+/g,'');if(!who){$('gateErr').textContent='이름을 입력해 주세요.';return}
   $('enter').disabled=true;$('gateErr').textContent='확인 중…';
