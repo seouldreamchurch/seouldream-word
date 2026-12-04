@@ -376,7 +376,7 @@ async function refresh(){
 }
 async function getState(who){const r=await fetch(API+(API.includes('?')?'&':'?')+'who='+encodeURIComponent(who||'')+'&t='+Date.now());return r.json()}
 let poll=null;
-function start(){if(poll)return;$('gate').hidden=true;$('meTxt').textContent=S.who+'님 입장';refresh();poll=setInterval(()=>{if(!document.hidden)refresh()},4000)}
+function start(){if(poll)return;$('gate').hidden=true;refresh();poll=setInterval(()=>{if(!document.hidden)refresh()},4000)}
 function logout(msg){S.who='';ls.set('who','');clearInterval(poll);poll=null;S.loaded=false;S.db=null;
   for(const d of DEPTS)d.list=[];S.checks={kv:[],sp:[],tt:[]};S.sel=null;rerender();
   $('gate').hidden=false;$('gateErr').textContent=msg||'';$('who').value='';setTimeout(()=>$('who').focus(),50)}
@@ -385,13 +385,13 @@ $('gateForm').addEventListener('submit',async e=>{e.preventDefault();
   const who=$('who').value.replace(/\s+/g,'');if(!who){$('gateErr').textContent='이름을 입력해 주세요.';return}
   $('enter').disabled=true;$('gateErr').textContent='확인 중…';
   try{const j=await getState(who);
-    if(j.ok){S.who=who;ls.set('who',who);$('gateErr').textContent='';apply(j);start()}
+    if(j.ok){S.who=who;ls.set('who',who);$('gateErr').textContent='';apply(j);start();rerender()}
     else $('gateErr').textContent=j.error==='not_allowed'?'명단에 없는 이름이에요. 교사배치 표의 이름과 똑같이 입력해 주세요.':'확인하지 못했어요. 다시 시도해 주세요.'}
   catch(err){$('gateErr').textContent='서버에 연결되지 않아요. 인터넷 연결을 확인해 주세요.'}
   finally{$('enter').disabled=false}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.who)refresh()});
 if(!API){live('err','설정 필요');banner('config.js에 Apps Script 웹 앱 주소(API_URL)를 넣어 주세요. README의 설치 방법을 참고하세요.')}
-else{S.who=ls.get('who')||'';if(S.who)start();else logout('')}
+else{S.who=ls.get('who')||'';if(S.who)start();else{logout('');getState('').catch(()=>{})}}
 }
 </script>
 </body></html>
