@@ -391,7 +391,7 @@ $('gateForm').addEventListener('submit',async e=>{e.preventDefault();
   finally{$('enter').disabled=false}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.who)refresh()});
 if(!API){live('err','설정 필요');banner('config.js에 Apps Script 웹 앱 주소(API_URL)를 넣어 주세요. README의 설치 방법을 참고하세요.')}
-else{S.who=ls.get('who')||'';if(S.who)start();else logout('')}
+else{S.who=ls.get('who')||'';if(S.who)start();else{logout('');getState('').catch(()=>{})}}
 }
 </script>
 </body></html>
