@@ -68,6 +68,8 @@ input:focus{outline:4px solid var(--orange);outline-offset:1px}
 .empty{color:var(--mute);padding:6px;font-weight:600}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 14px 12px 18px;border-radius:14px;display:flex;gap:14px;align-items:center;font-weight:700;max-width:calc(100% - 32px);z-index:9;border:3px solid var(--y)}
 .toast[hidden]{display:none}
+.toast button{white-space:nowrap;flex:none}
+.toast{width:max-content}.toast span{white-space:nowrap}
 .toast button,.undo{font:700 14px system-ui,sans-serif;background:transparent;border:2px solid currentColor;color:inherit;border-radius:10px;padding:6px 10px;cursor:pointer}
 .log{list-style:none;margin:18px 0 0;padding:12px 14px;font-size:14px;background:#ffffffc0;border:2px solid var(--ink);border-radius:14px}
 .log:empty{display:none}
@@ -76,9 +78,14 @@ input:focus{outline:4px solid var(--orange);outline-offset:1px}
 .log li span{flex:1}
 .log time{color:var(--mute);white-space:nowrap}
 .undo{border-width:1px;padding:3px 8px;font-size:13px;color:var(--mute)}
-.staff{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:14px;font-weight:700}
-.staff label{white-space:nowrap}
-.staff input{padding:8px 10px;border-width:2px}
+.me{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:14px;font-weight:700}
+.me button{font:700 13px system-ui,sans-serif;background:transparent;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:max(5vw,16px);background:#1a1a1a99}
+.gatebox{width:min(420px,100%);background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:22px;text-align:center}
+.gatebox img{width:min(220px,60%);display:block;margin:-6px auto 8px}
+.gatebox h2{font:400 26px Jua,sans-serif;margin:0 0 4px}
+.gatebox p{margin:0 0 14px;color:var(--mute);font-weight:600;font-size:15px}
+.gatebox .err{color:var(--red);min-height:1.4em;margin:8px 0 0}
 /* rank */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
 .filters button{font:400 17px Jua,sans-serif;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
@@ -115,6 +122,41 @@ input:focus{outline:4px solid var(--orange);outline-offset:1px}
 body.tv .poster .stage{height:clamp(160px,18vw,220px)}body.tv .bear,body.tv .cart{width:clamp(90px,12vw,160px)}
 body.tv .row{padding:12px 16px}body.tv .row .nn,body.tv .row .v{font-size:26px}
 @media(max-width:600px){.row{grid-template-columns:34px minmax(0,6.5em) minmax(0,1fr) auto;gap:8px;padding:8px}.tot{padding:10px}.tot small{font-size:12px}.tag{display:none}.dots{display:none}.ttl{height:calc(100% - 30px)}.bear{bottom:22px}.cart{bottom:18px}}
+.mbar{display:none}
+@media(max-width:819px){
+.stage{height:118px}
+.tag,.dots,.spark{display:none}
+.ttl{height:calc(100% - 22px);top:2px}
+.bear,.cart{width:92px;bottom:16px}
+.grass{border-radius:50% 50% 0 0/16px 16px 0 0;margin-top:-16px;padding-top:8px}
+.live{font-size:12px;padding-bottom:8px}
+main{padding-block:0 130px}
+.ctrl{position:sticky;top:0;z-index:6;background:var(--yl);margin-inline:calc(-1*max(4vw,16px));padding:10px max(4vw,16px) 10px;border-bottom:2px solid var(--ink)}
+.ctrl .label{display:none}
+.depts{gap:8px;margin-bottom:8px}
+.dept{font-size:19px;padding:8px 4px;box-shadow:3px 3px 0 var(--ink)}
+.dept small{font-size:12px;margin-top:2px}
+.search{margin:0}
+.search input{padding:10px 12px}
+.grid2{margin-top:12px}
+.side .label,#sel{display:none}
+.names{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nm{padding:10px 9px;font-size:16px;min-height:52px}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:8;align-items:center;gap:10px;background:var(--paper);border-top:3px solid var(--ink);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 0 var(--c)}
+.mi{flex:1;line-height:1.15}
+.mi small{display:block;color:var(--c);font:400 14px Jua,sans-serif}
+.mi b{font:400 24px Jua,sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi b.hint{font-size:18px;color:var(--mute)}
+.mn{font:400 30px/1 Jua,sans-serif;color:var(--orange);white-space:nowrap}
+.mn small{font-size:16px}
+.mgo{font:400 20px Jua,sans-serif;padding:14px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--ink);cursor:pointer;white-space:nowrap}
+.mgo:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.mgo:disabled{opacity:.45}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#v-rank{padding-top:14px}
+.filters [data-tv]{display:none}
+.pd.p1 .blk{height:120px}.pd.p2 .blk{height:90px}.pd.p3 .blk{height:70px}
+}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
@@ -146,21 +188,24 @@ body.tv .row{padding:12px 16px}body.tv .row .nn,body.tv .row .v{font-size:26px}
   <div class="banner" id="banner" hidden></div>
 
   <section id="v-check">
+    <div class="ctrl">
     <p class="label"><em>1</em>부서 선택</p>
     <div class="depts" id="depts"></div>
+    <p class="label"><em>2</em>이름 찾기 / 선택</p>
+    <div class="search"><input id="q" type="search" placeholder="이름 검색 (예: 강세린)" autocomplete="off"></div>
+    </div>
     <div class="grid2">
       <div>
-        <p class="label"><em>2</em>이름 찾기 / 선택</p>
-        <div class="search"><input id="q" type="search" placeholder="이름을 입력하세요 (예: 강세린)" autocomplete="off"></div>
         <div class="names" id="names"></div>
       </div>
       <div class="side">
         <p class="label"><em>3</em>암송 확인</p>
         <div class="card sel" id="sel"></div>
-        <div class="staff"><label for="staff">담당 스텝</label><input id="staff" placeholder="내 이름 (선택)" maxlength="12"></div>
+        <div class="me"><span id="meTxt"></span><button id="logout" type="button">나가기</button></div>
         <ul class="log" id="log"></ul>
       </div>
     </div>
+    <div class="mbar" id="mbar"></div>
   </section>
 
   <section id="v-rank" hidden>
@@ -170,6 +215,14 @@ body.tv .row{padding:12px 16px}body.tv .row .nn,body.tv .row .v{font-size:26px}
     <div class="rows" id="rows"></div>
   </section>
 </main>
+<div class="gate" id="gate" hidden><form class="gatebox" id="gateForm">
+  <img src="title.webp" alt="2026 AWANA 달란트 파티">
+  <h2>스텝 입장</h2>
+  <p>암송확인 담당자와 교역자만 들어올 수 있어요.<br>본인 이름을 입력해 주세요.</p>
+  <input id="who" autocomplete="name" placeholder="이름 (예: 홍길동)" maxlength="20">
+  <button class="go" id="enter" type="submit">입장하기</button>
+  <p class="err" id="gateErr"></p>
+</form></div>
 <div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="toastUndo">취소</button></div>
 
 <script>
@@ -185,8 +238,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 const S={dept:ls.get('dept')||'kv',sel:null,q:'',checks:{kv:[],sp:[],tt:[]},rankF:'all',db:null,loaded:false};
-$('staff').value=ls.get('staff')||'';
-$('staff').addEventListener('change',e=>ls.set('staff',e.target.value.trim()));
 
 function roster(k){return D[k].list}
 function counts(){const m={};for(const k in S.checks)for(const c of S.checks[k]){const key=k+'|'+c.name;m[key]=(m[key]||0)+(c.n||1)}return m}
@@ -219,6 +270,13 @@ function renderSel(){
    <button class="go" id="go" ${S.db?'':'disabled'}>암송 확인 +1</button>`;
   $('go').onclick=addCheck;
 }
+function renderBar(){
+  const d=D[S.dept],el=$('mbar');el.style.setProperty('--c',d.c);
+  const n=S.sel?(counts()[S.dept+'|'+S.sel]||0):0;
+  el.innerHTML=S.sel?`<div class="mi"><small>${d.name}</small><b>${esc(S.sel)}</b></div><div class="mn">${n}<small>회</small></div><button class="mgo" id="go2" ${S.db?'':'disabled'}>암송 확인 +1</button>`
+    :`<div class="mi"><small>${d.name}</small><b class="hint">이름을 눌러 주세요</b></div><button class="mgo" disabled>암송 확인 +1</button>`;
+  const g=$('go2');if(g)g.onclick=addCheck;
+}
 function renderLog(){
   const all=[];for(const k in S.checks)for(const c of S.checks[k])all.push({...c,k});
   all.sort((a,b)=>(b.at||0)-(a.at||0));
@@ -230,10 +288,10 @@ let lastId=null,toastT=null;
 async function addCheck(){
   if(!S.db||!S.sel)return;
   const name=S.sel,k=S.dept,id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-  const rec={id,name,n:1,at:Date.now(),staff:$('staff').value.trim().slice(0,12),pending:true};
+  const rec={id,name,n:1,at:Date.now(),staff:S.who,pending:true};
   S.checks[k].push(rec);S.pend.add(id);rerender();
   lastId=id;toast(`${D[k].name} ${name} 암송 확인 ✓`);
-  try{await api({action:'add',id,dept:D[k].name,name,staff:rec.staff})}catch(e){S.checks[k]=S.checks[k].filter(c=>c.id!==id);writeErr(e);rerender()}
+  try{await api({action:'add',id,dept:D[k].name,name})}catch(e){S.checks[k]=S.checks[k].filter(c=>c.id!==id);writeErr(e);rerender()}
   finally{S.pend.delete(id)}
 }
 function writeErr(e){banner('저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.')}
@@ -246,15 +304,14 @@ $('names').addEventListener('click',async e=>{
   const a=e.target.closest('[data-add]');
   if(a){const name=a.dataset.add.trim().slice(0,12);if(!name||!S.db)return;
     const k=S.dept;if(!D[k].list.includes(name))D[k].list=[...D[k].list,name].sort((x,y)=>x.localeCompare(y,'ko'));S.sel=name;S.q='';$('q').value='';renderCheck();try{await api({action:'addName',dept:D[k].name,name})}catch(err){writeErr(err)}return}
-  const b=e.target.closest('[data-n]');if(!b)return;S.sel=b.dataset.n;renderNames();renderSel();
-  if(innerWidth<820)$('sel').scrollIntoView({behavior:'smooth',block:'center'});
+  const b=e.target.closest('[data-n]');if(!b)return;S.sel=b.dataset.n;renderNames();renderSel();renderBar();
 });
-$('q').addEventListener('input',e=>{S.q=e.target.value;const hit=roster(S.dept).filter(n=>n.includes(S.q.trim()));if(hit.length===1)S.sel=hit[0];renderNames();renderSel()});
+$('q').addEventListener('input',e=>{S.q=e.target.value;const hit=roster(S.dept).filter(n=>n.includes(S.q.trim()));if(hit.length===1)S.sel=hit[0];renderNames();renderSel();renderBar()});
 $('log').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!S.db)return;
   if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='정말 삭제?';setTimeout(()=>{b.dataset.armed='';b.textContent='삭제'},3000);return}
   const id=b.dataset.del.split('/')[1];delCheck(id)});
 
-function renderCheck(){renderDepts();renderNames();renderSel();renderLog()}
+function renderCheck(){renderDepts();renderNames();renderSel();renderBar();renderLog()}
 
 /* ---------- rank view ---------- */
 function rankRows(){
@@ -267,7 +324,7 @@ function rankRows(){
 function renderRank(){
   const cnt=counts();
   $('totals').innerHTML=DEPTS.map(d=>{const ns=roster(d.k),t=ns.reduce((a,n)=>a+(cnt[d.k+'|'+n]||0),0),done=ns.filter(n=>cnt[d.k+'|'+n]).length;
-    return `<div class="tot" style="--c:${d.c}"><b>${d.name}</b><div class="num">${t}회</div><small>참여 ${done}/${ns.length}명 · 1인 평균 ${(t/ns.length).toFixed(1)}</small></div>`}).join('');
+    return `<div class="tot" style="--c:${d.c}"><b>${d.name}</b><div class="num">${t}회</div><small>참여 ${done}/${ns.length}명</small><small>1인 평균 ${(t/ns.length).toFixed(1)}회</small></div>`}).join('');
   $('filters').innerHTML=[['all','전체'],...DEPTS.map(d=>[d.k,d.name])].map(([k,l])=>`<button aria-pressed="${S.rankF===k}" data-f="${k}">${l}</button>`).join('')+'<span class="sp"></span><button data-tv="1">큰 화면</button>';
   const rows=rankRows(),max=Math.max(1,...rows.map(x=>x.v));
   const top=rows.filter(x=>x.v>0).slice(0,3);
@@ -281,7 +338,7 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(
   S.rankF=b.dataset.f;renderRank()});
 
 /* ---------- tabs ---------- */
-function show(v){const r=v==='rank';$('v-check').hidden=r;$('v-rank').hidden=!r;$('tab-check').setAttribute('aria-selected',!r);$('tab-rank').setAttribute('aria-selected',r);r?renderRank():renderCheck()}
+function show(v){const r=v==='rank';$('toast').hidden=true;$('v-check').hidden=r;$('v-rank').hidden=!r;$('tab-check').setAttribute('aria-selected',!r);$('tab-rank').setAttribute('aria-selected',r);r?renderRank():renderCheck()}
 $('tab-check').onclick=()=>{history.replaceState(null,'','#check');show('check')};
 $('tab-rank').onclick=()=>{history.replaceState(null,'','#rank');show('rank')};
 addEventListener('hashchange',()=>show(location.hash==='#rank'?'rank':'check'));
@@ -302,22 +359,39 @@ function apply(st){
   if(S.sel&&!D[S.dept].list.includes(S.sel))S.sel=null;
 }
 async function api(body){
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
-  const j=await r.json();if(!j.ok)throw new Error(j.error||'fail');
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,who:S.who})});
+  const j=await r.json();if(!j.ok){if(j.error==='not_allowed')logout('입장 정보가 바뀌었어요. 다시 입장해 주세요.');throw new Error(j.error||'fail')}
   if(!S.pend.size||body.action!=='add')apply(j);
   rerender();return j;
 }
 let fails=0,busy=false;
 async function refresh(){
   if(busy||S.pend.size)return;busy=true;
-  try{const r=await fetch(API+(API.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();
+  try{const j=await getState(S.who);
+    if(!j.ok){if(j.error==='not_allowed')logout('입장 정보가 바뀌었어요. 다시 입장해 주세요.');return}
     apply(j);fails=0;if(!S.loaded){S.loaded=true;S.db=true}
     banner('');live('on','실시간 반영 중');rerender()}
   catch(e){if(++fails>=2){live('err','연결 끊김');banner('기록 서버에 연결되지 않아요. 인터넷 연결을 확인해 주세요. 자동으로 다시 시도해요.')}}
   finally{busy=false}
 }
+async function getState(who){const r=await fetch(API+(API.includes('?')?'&':'?')+'who='+encodeURIComponent(who||'')+'&t='+Date.now());return r.json()}
+let poll=null;
+function start(){if(poll)return;$('gate').hidden=true;$('meTxt').textContent=S.who+'님 입장';refresh();poll=setInterval(()=>{if(!document.hidden)refresh()},4000)}
+function logout(msg){S.who='';ls.set('who','');clearInterval(poll);poll=null;S.loaded=false;S.db=null;
+  for(const d of DEPTS)d.list=[];S.checks={kv:[],sp:[],tt:[]};S.sel=null;rerender();
+  $('gate').hidden=false;$('gateErr').textContent=msg||'';$('who').value='';setTimeout(()=>$('who').focus(),50)}
+$('logout').onclick=()=>logout('');
+$('gateForm').addEventListener('submit',async e=>{e.preventDefault();
+  const who=$('who').value.replace(/\s+/g,'');if(!who){$('gateErr').textContent='이름을 입력해 주세요.';return}
+  $('enter').disabled=true;$('gateErr').textContent='확인 중…';
+  try{const j=await getState(who);
+    if(j.ok){S.who=who;ls.set('who',who);$('gateErr').textContent='';apply(j);start()}
+    else $('gateErr').textContent=j.error==='not_allowed'?'명단에 없는 이름이에요. 교사배치 표의 이름과 똑같이 입력해 주세요.':'확인하지 못했어요. 다시 시도해 주세요.'}
+  catch(err){$('gateErr').textContent='서버에 연결되지 않아요. 인터넷 연결을 확인해 주세요.'}
+  finally{$('enter').disabled=false}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.who)refresh()});
 if(!API){live('err','설정 필요');banner('config.js에 Apps Script 웹 앱 주소(API_URL)를 넣어 주세요. README의 설치 방법을 참고하세요.')}
-else{refresh();setInterval(()=>{if(!document.hidden)refresh()},4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
+else{S.who=ls.get('who')||'';if(S.who)start();else logout('')}
 }
 </script>
 </body></html>
