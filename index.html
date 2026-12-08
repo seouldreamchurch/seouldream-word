@@ -275,11 +275,7 @@ async function makePNG(){
 
 /* ---------- sermons ---------- */
 const clean=s=>s.replace(/\s+/g,' ').trim();
-function seriesOf(t){
-  if(/과의 싸움$/.test(t))return '싸움 시리즈';
-  if(/나를 돕는 자가 되소서/.test(t))return '나를 돕는 자가 되소서';
-  return '';
-}
+function seriesOf(t){return ''}
 const ytURL=s=>`https://www.youtube.com/watch?v=${s.yt}`;
 const pageURL=s=>`https://www.seouldream.org/Board/Detail/18/${s.id}`;
 const pDate=s=>{const [y,m,d]=s.date.split('-').map(Number);return new Date(y,m-1,d)};
