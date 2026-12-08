@@ -2,13 +2,16 @@
 """서울드림교회 주일설교 게시판에서 최근 설교를 가져와 sermons.json을 갱신한다.
 사용: python3 update_sermons.py [출력 경로]  (기본: 같은 폴더의 sermons.json)
 새 설교가 있으면 'NEW <날짜>'를, 없으면 'NOCHANGE'를 출력한다."""
-import json, re, sys, os, html, urllib.request
+import json, re, sys, os, html, unicodedata, urllib.request
+
+# 게시판 제목 오타 보정 (설교 id: 바른 제목)
+FIX = {"5253": "영적 매너리즘과의 싸움"}
 
 BASE = "https://www.seouldream.org/Board/Index/18?page={}"
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "sermons.json")
 
 def text(s):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
+    return unicodedata.normalize("NFC", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip())
 
 def page(n):
     req = urllib.request.Request(BASE.format(n), headers={"User-Agent": "Mozilla/5.0"})
@@ -23,7 +26,7 @@ def parse(h):
             continue
         out.append({
             "id": sid,
-            "title": text(g(r"<h4>(.*?)</h4>")),
+            "title": FIX.get(sid) or text(g(r"<h4>(.*?)</h4>")),
             "bible": text(g(r"<h5>(.*?)</h5>")),
             "date": text(g(r'class="sermon-date">(.*?)</p>')),
             "speaker": text(g(r'class="sermon-speaker">(.*?)</p>')),
