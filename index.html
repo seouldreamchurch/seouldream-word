@@ -286,7 +286,7 @@ const pDate=s=>{const [y,m,d]=s.date.split('-').map(Number);return new Date(y,m-
 
 function drawSunday(){
   const pastors=[...new Set(SERMONS.map(s=>s.speaker))].sort();
-  const list=pastors.map(p=>SERMONS.find(x=>x.speaker===p));
+  const list=pastors.map(p=>SERMONS.find(x=>x.speaker===p)).filter(s=>s.date===SERMONS[0].date);
   const d=pDate(list.reduce((a,b)=>a.date>b.date?a:b));
   $('sun-date').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 주일예배`;
   $('sun-grid').innerHTML=list.map(s=>{const se=seriesOf(s.title), board=`https://www.seouldream.org/Board/Index/18?page=1&searchKind=extendedKey_sSpeaker&searchKeyword=${encodeURIComponent(s.speaker.replace(' 목사',''))}`;
