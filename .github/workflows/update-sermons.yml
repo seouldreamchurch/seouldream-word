@@ -1,8 +1,8 @@
 name: 주일 설교 갱신
 on:
   schedule:
-    - cron: "47 11 * * 0"   # 일요일 20:47 KST
-    - cron: "3 20 * * 0"    # 월요일 05:03 KST 재확인
+    - cron: "47 11 * * *"   # 매일 20:47 KST
+    - cron: "3 20 * * *"    # 매일 05:03 KST
   workflow_dispatch:
 permissions:
   contents: write
